@@ -1,5 +1,7 @@
 # Xiaomi 11 Lite 5G NE (lisa) — HakiOS Device Port
 
+Device-support repository for running **HakiOS (XNU + iOS 16.5)** on the **Xiaomi 11 Lite 5G NE (`lisa`)**. Includes the `LisaPkg` UEFI port, firmware extraction scripts, board configs, and hardware bring-up documentation.
+
 **Target device:** Xiaomi 11 Lite 5G NE (`lisa`, model `2109119DI`, HyperOS `OS2.0.8.0.UKOMIXM`)
 **SoC:** Qualcomm SM7325 (Snapdragon 778G, `kodiak` / SC7280 family)
 **Reference port:** POCO X5 Pro 5G / Redmi Note 12 Pro Speed (`redwood`, `hakios-sm7325`)
