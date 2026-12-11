@@ -148,6 +148,17 @@ tools/hakios-device.py check lisa  # Device repo consistency
 - Upstream docs: `porting/index.md`, `porting/repositories.md`, `docs/index.md`
 - Redwood device repo: `hakios-sm7325` (reference implementation)
 
+## Building `resident.img` and APFS Images
+
+This repository (`hakios-device-lisa`) is the **device-support repository** and must be paired with `hakios-xnu-kernel` to build a bootable system:
+
+- **Provided here**:
+  - **UEFI (`uefi/`, `prebuilt/mkbootimg.py`)**: Patches Mu-Silicium (`uefi/apply.sh`) to build `SILICIUM_UEFI.fd` for `resident.img`.
+  - **Firmware & board config (`pull-firmware.ps1`, `pull-firmware.sh`, `configs/`, `docs/`, `device.conf`)**: Scripts to extract `lisa` vendor firmware from an Android device and board Kconfig/docs.
+- **Required from `hakios-xnu-kernel`**:
+  - **For `resident.img`**: `xnuloader` (`arch/arm64/boot/`), `arch/arm64/boot/dts/lisa/board.dts` (including `ipc_legacy=1` and Goodix `coordinates = <1080 2400>`), and kernel/driver sources (`drivers/board/goodix.c`, `kernel/patches/`).
+  - **For `root.apfs` and `system-z.apfs`**: `userland/userland/build.sh`, `tools/apfs/mkapfs.py`, `darwin/tools/select-system.py`, `userland/userland/src/inject.c` (with `keybagd`/`driverkitd`/`watchdogd` bypasses), `GL=1` / `libhakios-air.dylib` (Mesa/Adreno), and an unpacked iOS 16.5 (20F66) IPSW.
+
 ## Maintainer
 
 Yash — see `device.conf` for contact
