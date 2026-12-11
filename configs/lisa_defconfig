@@ -1,0 +1,6 @@
+# HakiOS defconfig for the Xiaomi 11 Lite 5G NE (lisa): the common kernel's configuration, the SC7280 family's
+# facts and this phone's own, put together the way Android puts a device's kernel configuration together.
+# Needs the phone's own firmware pulled from your phone (devices/lisa/pull-firmware.sh): `tools/hakios-config.py needs`.
+#include common_defconfig
+#include sc7280.config
+#include lisa.config
